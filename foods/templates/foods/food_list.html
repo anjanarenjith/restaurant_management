@@ -1,0 +1,106 @@
+{% extends 'foods/base.html' %}
+
+{% block content %}
+
+<h1>Restaurant Menu</h1>
+
+<a href="{% url 'food_create' %}" class="btn">
+    Add Food
+</a>
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Search food"
+        value="{{ name }}"
+    >
+
+    <select name="category">
+
+        <option value="">All Categories</option>
+
+        {% for value, label in categories %}
+
+            <option value="{{ value }}"
+                {% if selected_category == value %}
+                    selected
+                {% endif %}>
+
+                {{ label }}
+
+            </option>
+
+        {% endfor %}
+
+    </select>
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'food_list' %}">Clear</a>
+
+</form>
+
+
+<div class="food-container">
+
+    {% for food in foods %}
+
+        <div class="food-card">
+
+            <h2>{{ food.name }}</h2>
+
+            <p>
+                Category: {{ food.get_category_display }}
+            </p>
+
+            <p>
+                Description: {{ food.description }}
+            </p>
+
+            <p>
+                Price: ₹{{ food.price }}
+            </p>
+
+            <p>
+                Food Type: {{ food.get_food_type_display }}
+            </p>
+
+            <p>
+                Availability:
+
+                {% if food.availability %}
+                    Available
+                {% else %}
+                    Not Available
+                {% endif %}
+
+            </p>
+
+            <a href="{% url 'food_detail' food.pk %}"
+               class="btn">
+                View
+            </a>
+
+            <a href="{% url 'food_update' food.pk %}"
+               class="edit-btn">
+                Edit
+            </a>
+
+            <a href="{% url 'food_delete' food.pk %}"
+               class="delete-btn">
+                Delete
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No food items found.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
